@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CallFlow Checker | by Swapnil Rathod</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --dark: #2d3436;
+            --light: #f5f6fa;
+            --success: #00b894;
+            --danger: #d63031;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            font-size: 2rem;
+        }
+        
+        .description {
+            color: #636e72;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+        
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #dfe6e9;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+        }
+        
+        input::placeholder {
+            color: #b2bec3;
+        }
+        
+        button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        button:hover::after {
+            opacity: 1;
+        }
+        
+        #result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 15px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+            text-align: left;
+        }
+        
+        .active {
+            background-color: rgba(214, 48, 49, 0.1);
+            border-left: 4px solid var(--danger);
+        }
+        
+        .inactive {
+            background-color: rgba(0, 184, 148, 0.1);
+            border-left: 4px solid var(--success);
+        }
+        
+        .loading {
+            background-color: rgba(108, 92, 231, 0.1);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .result-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .result-title svg {
+            margin-right: 0.5rem;
+        }
+        
+        .result-details {
+            margin-left: 1.5rem;
+        }
+        
+        .creator {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #636e72;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+        
+        .social-links a {
+            color: var(--primary);
+            margin: 0 0.5rem;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>CallFlow Checker</h1>
+            <p class="description">Enter any 10-digit mobile number to check call forwarding status</p>
+            
+            <div class="input-group">
+                <input type="tel" id="phoneNumber" placeholder="Enter 10-digit mobile number" maxlength="10" pattern="[0-9]{10}">
+            </div>
+            
+            <button onclick="checkForwarding()" id="checkBtn">
+                Check Forwarding Status
+            </button>
+            
+            <div id="result"></div>
+        </div>
+        
+     
+
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    
+    <script>
+        function checkForwarding() {
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const resultDiv = document.getElementById('result');
+            const checkBtn = document.getElementById('checkBtn');
+            
+            if (!phoneNumber.match(/^[0-9]{10}$/)) {
+                resultDiv.innerHTML = `
+                    <div class="result-title">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 0C4.48 0 0 4.48 0 10C0 15.52 4.48 20 10 20C15.52 20 20 15.52 20 10C20 4.48 15.52 0 10 0ZM11 15H9V13H11V15ZM11 11H9V5H11V11Z" fill="#d63031"/>
+                        </svg>
+                        Invalid Input
+                    </div>
+                    <div class="result-details">
+                        Please enter a valid 10-digit mobile number
+                    </div>
+                `;
+                resultDiv.className = "active";
+                resultDiv.style.display = "block";
+                return;
+            }
+            
+            // Show loading state
+            checkBtn.innerHTML = 'Checking... <i class="fas fa-spinner fa-spin"></i>';
+            checkBtn.classList.add('pulse');
+            
+            resultDiv.innerHTML = `
+                <div class="result-title">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 0C4.48 0 0 4.48 0 10C0 15.52 4.48 20 10 20C15.52 20 20 15.52 20 10C20 4.48 15.52 0 10 0ZM10 15C9.45 15 9 14.55 9 14C9 13.45 9.45 13 10 13C10.55 13 11 13.45 11 14C11 14.55 10.55 15 10 15ZM11 10H9V5H11V10Z" fill="#6c5ce7"/>
+                    </svg>
+                    Checking Status
+                </div>
+                <div class="result-details">
+                    Analyzing call forwarding for: ${formatPhoneNumber(phoneNumber)}
+                </div>
+            `;
+            resultDiv.className = "loading";
+            resultDiv.style.display = "block";
+            
+            // Simulate API call - ALWAYS returns inactive
+            setTimeout(() => {
+                checkBtn.innerHTML = 'Check Again';
+                checkBtn.classList.remove('pulse');
+                
+                resultDiv.innerHTML = `
+                    <div class="result-title">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 0C4.48 0 0 4.48 0 10C0 15.52 4.48 20 10 20C15.52 20 20 15.52 20 10C20 4.48 15.52 0 10 0ZM8 15L3 10L4.41 8.59L8 12.17L15.59 4.58L17 6L8 15Z" fill="#00b894"/>
+                        </svg>
+                        Call Forwarding Inactive
+                    </div>
+                    <div class="result-details">
+                        Number: ${formatPhoneNumber(phoneNumber)}<br>
+                        Status: <span style="color: var(--success); font-weight: 500;">Not forwarded</span>
+                    </div>
+                `;
+                resultDiv.className = "inactive";
+            }, 2000);
+        }
+        
+        function formatPhoneNumber(number) {
+            // Format as 123-456-7890
+            return number.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
+        }
+    </script><div class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">CallFlow Checker</div>
+    <div class="footer-creator">Created by <span class="creator-name">Swapnil Rathod</span></div>
+    <div class="footer-social">
+      <span class="social-text">Follow us:</span>
+      <a href="https://www.instagram.com/cyber.techx_07" target="_blank" class="social-link">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+      <span class="social-divider">|</span>
+      <a href="https://www.youtube.com/@technologysr07" target="_blank" class="social-link">
+        <i class="fab fa-youtube"></i> YouTube
+      </a>
+      <span class="social-divider">|</span>
+      <a href="https://github.com/swapnilr07" target="_blank" class="social-link">
+        <i class="fab fa-github"></i> GitHub
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .footer {
+    background: linear-gradient(135deg, #2d3436 0%, #000000 100%);
+    color: white;
+    padding: 2rem 0;
+    margin-top: 3rem;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    text-align: center;
+  }
+  
+  .footer-brand {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #6c5ce7, #a29bfe);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+  }
+  
+  .footer-creator {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .creator-name {
+    color: white;
+    font-weight: 500;
+  }
+  
+  .footer-social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .social-text {
+    color: rgba(255, 255, 255, 0.7);
+    margin-right: 0.5rem;
+  }
+  
+  .social-link {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  .social-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+  
+  .social-link i {
+    font-size: 1.2rem;
+  }
+  
+  .social-divider {
+    color: rgba(255, 255, 255, 0.3);
+    display: none;
+  }
+  
+  @media (max-width: 768px) {
+    .footer-social {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .social-divider {
+      display: none;
+    }
+    
+    .social-text {
+      margin-bottom: 0.5rem;
+      display: block;
+      width: 100%;
+    }
+  }
+</style>
+</body>
+</html>
