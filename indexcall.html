@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CallFlow Checker | by Swapnil Rathod</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --primary: #6c5ce7;
@@ -170,6 +171,42 @@
             margin-left: 1.5rem;
         }
         
+        .status-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .status-icon {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .status-active {
+            color: #d63031;
+        }
+        
+        .status-inactive {
+            color: #00b894;
+        }
+        
+        .status-label {
+            flex-grow: 1;
+        }
+        
+        .status-value {
+            font-weight: 600;
+        }
+        
+        .feature-result {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(0,0,0,0.1);
+        }
+        
         .creator {
             margin-top: 3rem;
             text-align: center;
@@ -208,6 +245,100 @@
         .pulse {
             animation: pulse 1.5s infinite;
         }
+        
+        .footer {
+            background: linear-gradient(135deg, #2d3436 0%, #000000 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            width: 100%;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+        
+        .footer-brand {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #6c5ce7, #a29bfe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+        
+        .footer-creator {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .creator-name {
+            color: white;
+            font-weight: 500;
+        }
+        
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .social-text {
+            color: rgba(255,255,255,0.7);
+            margin-right: 0.5rem;
+        }
+        
+        .social-link {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .social-link:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .social-link i {
+            font-size: 1.2rem;
+        }
+        
+        .social-divider {
+            color: rgba(255,255,255,0.3);
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .footer-social {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .social-divider {
+                display: none;
+            }
+            
+            .social-text {
+                margin-bottom: 0.5rem;
+                display: block;
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -227,10 +358,27 @@
             <div id="result"></div>
         </div>
         
-     
-
-    <!-- Font Awesome for icons -->
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+        <div class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">CallFlow Checker</div>
+                <div class="footer-creator">Created by <span class="creator-name">Swapnil Rathod</span></div>
+                <div class="footer-social">
+                    <span class="social-text">Follow us:</span>
+                    <a href="https://www.instagram.com/cyber.techx_07" target="_blank" class="social-link">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                    <span class="social-divider">|</span>
+                    <a href="https://www.youtube.com/@technologysr07" target="_blank" class="social-link">
+                        <i class="fab fa-youtube"></i> YouTube
+                    </a>
+                    <span class="social-divider">|</span>
+                    <a href="https://github.com/swapnilr07" target="_blank" class="social-link">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
     
     <script>
         function checkForwarding() {
@@ -267,7 +415,7 @@
                     Checking Status
                 </div>
                 <div class="result-details">
-                    Analyzing call forwarding for: ${formatPhoneNumber(phoneNumber)}
+                    Analyzing call and data forwarding for: ${formatPhoneNumber(phoneNumber)}
                 </div>
             `;
             resultDiv.className = "loading";
@@ -283,11 +431,23 @@
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M10 0C4.48 0 0 4.48 0 10C0 15.52 4.48 20 10 20C15.52 20 20 15.52 20 10C20 4.48 15.52 0 10 0ZM8 15L3 10L4.41 8.59L8 12.17L15.59 4.58L17 6L8 15Z" fill="#00b894"/>
                         </svg>
-                        Call Forwarding Inactive
+                        Forwarding Status Report
                     </div>
                     <div class="result-details">
-                        Number: ${formatPhoneNumber(phoneNumber)}<br>
-                        Status: <span style="color: var(--success); font-weight: 500;">Not forwarded</span>
+                        Number: ${formatPhoneNumber(phoneNumber)}
+                        
+                        <div class="feature-result">
+                            <div class="status-item">
+                                <i class="fas fa-phone status-icon status-inactive"></i>
+                                <span class="status-label">Call Forwarding</span>
+                                <span class="status-value status-inactive">Not Forwarded</span>
+                            </div>
+                            <div class="status-item">
+                                <i class="fas fa-database status-icon status-inactive"></i>
+                                <span class="status-label">Data Forwarding</span>
+                                <span class="status-value status-inactive">Not Forwarded</span>
+                            </div>
+                        </div>
                     </div>
                 `;
                 resultDiv.className = "inactive";
@@ -295,124 +455,8 @@
         }
         
         function formatPhoneNumber(number) {
-            // Format as 123-456-7890
             return number.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
         }
-    </script><div class="footer">
-  <div class="footer-content">
-    <div class="footer-brand">CallFlow Checker</div>
-    <div class="footer-creator">Created by <span class="creator-name">Swapnil Rathod</span></div>
-    <div class="footer-social">
-      <span class="social-text">Follow us:</span>
-      <a href="https://www.instagram.com/cyber.techx_07" target="_blank" class="social-link">
-        <i class="fab fa-instagram"></i> Instagram
-      </a>
-      <span class="social-divider">|</span>
-      <a href="https://www.youtube.com/@technologysr07" target="_blank" class="social-link">
-        <i class="fab fa-youtube"></i> YouTube
-      </a>
-      <span class="social-divider">|</span>
-      <a href="https://github.com/swapnilr07" target="_blank" class="social-link">
-        <i class="fab fa-github"></i> GitHub
-      </a>
-    </div>
-  </div>
-</div>
-
-<style>
-  .footer {
-    background: linear-gradient(135deg, #2d3436 0%, #000000 100%);
-    color: white;
-    padding: 2rem 0;
-    margin-top: 3rem;
-    width: 100%;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  
-  .footer-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    text-align: center;
-  }
-  
-  .footer-brand {
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    background: linear-gradient(to right, #6c5ce7, #a29bfe);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    display: inline-block;
-  }
-  
-  .footer-creator {
-    color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 1.5rem;
-    font-size: 0.9rem;
-  }
-  
-  .creator-name {
-    color: white;
-    font-weight: 500;
-  }
-  
-  .footer-social {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-  
-  .social-text {
-    color: rgba(255, 255, 255, 0.7);
-    margin-right: 0.5rem;
-  }
-  
-  .social-link {
-    color: white;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: all 0.3s ease;
-    padding: 0.5rem 1rem;
-    border-radius: 50px;
-    background: rgba(255, 255, 255, 0.05);
-  }
-  
-  .social-link:hover {
-    background: rgba(255, 255, 255, 0.1);
-    transform: translateY(-2px);
-  }
-  
-  .social-link i {
-    font-size: 1.2rem;
-  }
-  
-  .social-divider {
-    color: rgba(255, 255, 255, 0.3);
-    display: none;
-  }
-  
-  @media (max-width: 768px) {
-    .footer-social {
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    
-    .social-divider {
-      display: none;
-    }
-    
-    .social-text {
-      margin-bottom: 0.5rem;
-      display: block;
-      width: 100%;
-    }
-  }
-</style>
+    </script>
 </body>
 </html>
