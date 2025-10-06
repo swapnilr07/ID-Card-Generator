@@ -1,0 +1,382 @@
+Slip 2
+Slip – Section I: Data Structures [15 Marks]
+Q1) Write a C program to implement static Implementation of Queue of integers with following operations.
+• Initialize()
+• Insert()
+• Delete()
+• Isempty()
+• Display() #include <stdio.h>
+#define SIZE 100
+int queue[SIZE];
+int front=-1, rear=-1;
+void initialize(){ front=rear=-1; }
+int isEmpty(){ return (front==-1); }
+void insert(int val){
+   if(rear==SIZE-1){
+       printf("Queue Overflow\n");
+return; }
+   if(front==-1) front=0;
+   queue[++rear]=val;
+}
+int delete(){
+   if(isEmpty()){
+       printf("Queue Underflow\n");
+       return -1;
+  
+    }
+   int val=queue[front];
+   if(front==rear) front=rear=-1;
+   else front++;
+   return val;
+}
+void display(){
+   if(isEmpty()) printf("Queue Empty\n");
+   else{
+       printf("Queue: ");
+       for(int i=front;i<=rear;i++) printf("%d ",queue[i]);
+       printf("\n");
+} }
+int main(){
+   initialize();
+   insert(10); insert(20); insert(30);
+   display();
+   printf("Deleted: %d\n",delete());
+   display();
+   return 0;
+}
+OR Q1) Write a menu driven program for the following operations on singly linked list.
+• Create and display a linked list of n nodes • Search a particular element
+#include <stdio.h>
+#include <stdlib.h>
+struct Node{
+   int data;
+   struct Node* next;
+};
+struct Node* head=NULL;
+void create(int n){
+   struct Node *newNode, *temp;
+   int val;
+   for(int i=0;i<n;i++){
+       printf("Enter value: ");
+       scanf("%d",&val);
+       newNode=(struct Node*)malloc(sizeof(struct Node));
+       newNode->data=val; newNode->next=NULL;
+       if(head==NULL) head=newNode;
+       else{
+           temp=head;
+           while(temp->next) temp=temp->next;
+           temp->next=newNode;
+} }
+}
+void display(){
+   struct Node* temp=head;
+   printf("Linked List: ");
+   while(temp){ printf("%d -> ",temp->data); temp=temp->next; }
+   printf("NULL\n");
+}
+void search(int key){
+   struct Node* temp=head; int pos=1;
+   while(temp){
+       if(temp->data==key){
+           printf("Element %d found at position %d\n",key,pos);
+ 
+ return; }
+       pos++; temp=temp->next;
+   }
+   printf("Element %d not found\n",key);
+}
+int main(){
+   int n,key;
+   printf("Enter number of nodes: ");
+   scanf("%d",&n);
+   create(n);
+   display();
+   printf("Enter element to search: ");
+   scanf("%d",&key);
+   search(key);
+   return 0;
+}
+Section II: Database Management Systems [15 Marks]
+Q2) Database Schema Creation
+CREATE TABLE Department(
+   dno INT PRIMARY KEY,
+   dname VARCHAR(50),
+   location VARCHAR(50)
+);
+CREATE TABLE Employee(
+   eno INT PRIMARY KEY,
+   ename VARCHAR(50),
+   designation VARCHAR(50),
+   salary INT,
+   dno INT REFERENCES Department(dno)
+);
+Part A: Insert Records
+INSERT INTO Department VALUES(1,'HR','Pune');
+INSERT INTO Department VALUES(2,'IT','Nashik');
+INSERT INTO Department VALUES(3,'Finance','Delhi');
+INSERT INTO Employee VALUES(101,'Meena','Manager',50000,1);
+INSERT INTO Employee VALUES(102,'Rama','Clerk',30000,2);
+INSERT INTO Employee VALUES(103,'Sita','Analyst',45000,2);
+INSERT INTO Employee VALUES(104,'Arjun','Executive',60000,3);
+Part B: Queries
+i. Give a 5% raise in salary to all the employees.
+UPDATE Employee SET salary = salary*1.05;
+ii. Display average salary of an employee.
+SELECT AVG(salary) AS AvgSalary FROM Employee;
+iii. List the details of all the departments located at ‘Nashik’ city.
+SELECT * FROM Department WHERE location='Nashik';
+iv. Display the details of employees whose names ends with an alphabet ‘a’.
+SELECT * FROM Employee WHERE ename LIKE '%a';
+v. Display the location of ‘HR’ department.
+SELECT location FROM Department WHERE dname='HR';
+     
+ Part C: Query
+Write a query to list the details of employees who do not work in any of the departments
+located at ‘Delhi’.
+SELECT * FROM Employee
+WHERE dno NOT IN (SELECT dno FROM Department WHERE location='Delhi');
+OR
+Create a view to list the names of employees whose salary is greater than all the
+employees working in ‘HR’ department.
+CREATE VIEW HighSalary AS
+SELECT ename FROM Employee
+WHERE salary > ALL(SELECT salary FROM Employee e JOIN Department d ON
+e.dno=d.dno WHERE d.dname='HR');
+
+
+
+
+
+
+
+
+
+
+Slip 3
+Slip – Section I: Data Structures [15 Marks]
+Q1) Accept the array of n integers from user and sort the
+array in ascending order by using recursive Quick sort
+algorithm.
+#include <stdio.h>
+void quicksort(int a[], int low, int high){
+   if(low<high){
+       int i=low, j=high, pivot=a[low], temp;
+       while(i<j){
+           while(a[i]<=pivot && i<=high) i++;
+           while(a[j]>pivot) j--;
+           if(i<j){
+               temp=a[i]; a[i]=a[j]; a[j]=temp;
+           }
+       }
+       temp=a[low]; a[low]=a[j]; a[j]=temp;
+       quicksort(a,low,j-1);
+       quicksort(a,j+1,high);
+   }
+}
+int main(){
+   int n;
+   printf("Enter n: ");
+   scanf("%d",&n);
+   int a[n];
+   printf("Enter %d elements:\n",n);
+   for(int i=0;i<n;i++) scanf("%d",&a[i]);
+   quicksort(a,0,n-1);
+   printf("Sorted array: ");
+   for(int i=0;i<n;i++) printf("%d ",a[i]);
+   return 0;
+}
+OR Q1) Create a random array of n integers. Accept a value x from user and use linear search algorithm to check
+   
+ whether the number is present in the array or not and
+output the position if the number is present.
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+int main(){
+   int n,x,found=0;
+   printf("Enter number of elements: ");
+   scanf("%d",&n);
+   int a[n];
+   srand(time(0));
+   printf("Array: ");
+   for(int i=0;i<n;i++){
+       a[i]=rand()%100;
+       printf("%d ",a[i]);
+   }
+   printf("\nEnter value to search: ");
+   scanf("%d",&x);
+   for(int i=0;i<n;i++){
+       if(a[i]==x){
+           printf("Element %d found at position %d\n",x,i);
+           found=1; break;
+       }
+   }
+   if(!found) printf("Element not found\n");
+   return 0;
+}
+Section II: Database Management Systems [15 Marks]
+Q2) Database Schema Creation
+CREATE TABLE Area(
+   aname VARCHAR(50) PRIMARY KEY,
+   area_type VARCHAR(10) CHECK(area_type IN ('urban','rural')),
+   pincode INT
+);
+CREATE TABLE Person(
+   pnumber INT PRIMARY KEY,
+   pname VARCHAR(50),
+   birthdate DATE,
+   income INT,
+   aname VARCHAR(50) REFERENCES Area(aname)
+);
+Part A: Insert Records
+INSERT INTO Area VALUES('Camp','urban',411001);
+INSERT INTO Area VALUES('Kalyaninagar','urban',411014);
+INSERT INTO Area VALUES('Hadapsar','rural',412308);
+INSERT INTO Person VALUES(1,'Ravi','1998-07-12',30000,'Camp');
+INSERT INTO Person VALUES(2,'Rahul','2000-03-15',25000,'Kalyaninagar');
+INSERT INTO Person VALUES(3,'Meena','1995-07-20',45000,'Hadapsar');
+INSERT INTO Person VALUES(4,'Ramesh','1999-01-10',20000,'Camp');
+    Part B: Queries
+
+ i. List the details of all people whose name starts with the alphabet ‘R’.
+SELECT * FROM Person WHERE pname LIKE 'R%';
+ii. List the names of all people whose birthday falls in the month of ‘July’.
+SELECT pname FROM Person WHERE EXTRACT(MONTH FROM birthdate)=7;
+iii. Display the details of people in the sorted order of their income.
+SELECT * FROM Person ORDER BY income;
+iv. Display the count of areas of ‘urban’ type.
+SELECT COUNT(*) FROM Area WHERE area_type='urban';
+v. Change the pincode of ‘kalyaninagar’ to 411036.
+UPDATE Area SET pincode=411036 WHERE aname='Kalyaninagar';
+Part C: Query
+Write a query to list the names of people who live in ‘Camp’ area and have income less
+than at least one person who lives in ‘Kalyaninagar’ area.
+SELECT pname FROM Person
+WHERE aname='Camp'
+AND income < ANY(SELECT income FROM Person WHERE aname='Kalyaninagar');
+OR
+Create a view to list the details of the person with second maximum income.
+CREATE VIEW SecondMaxIncome AS
+SELECT * FROM Person
+WHERE income=(SELECT MAX(income) FROM Person
+             WHERE income < (SELECT MAX(income) FROM Person));
+
+
+
+
+
+
+
+
+Slip 4
+Section I: Data Structures [15 Marks]
+Q1) Read the data from file 'student.txt' containing names of students and their class (FY, SY, TY). Accept a student name and search.
+Ans –
+#include <stdio.h>
+#include <string.h>
+int main(){
+   FILE *fp=fopen("student.txt","r");
+   char name[20],sname[20],cls[5];
+   int found=0;
+   printf("Enter student name: "); scanf("%s",sname);
+   while(fscanf(fp,"%s %s",name,cls)!=EOF){
+       if(strcmp(name,sname)==0){ printf("Class: %s\n",cls); found=1;
+break; }
+   }
+   if(!found) printf("Student not in the list\n");
+   fclose(fp);
+   return 0;
+}
+OR
+Q1) Write a C program to reverse a string using static implementation of Stack.
+Ans –
+#include <stdio.h>
+#include <string.h>
+#define SIZE 100
+char stack[SIZE]; int top=-1;
+void push(char c){ stack[++top]=c; }
+char pop(){ return stack[top--]; }
+int main(){
+   char str[SIZE]; printf("Enter string: "); scanf("%s",str);
+   int n=strlen(str);
+   for(int i=0;i<n;i++) push(str[i]);
+  
+    printf("Reversed string: ");
+   for(int i=0;i<n;i++) printf("%c",pop());
+   return 0;
+Section II: Database Management Systems [15 Marks]
+A. Create Database and Insert Records
+-- Create tables
+CREATE TABLE Policy (
+   pno INT PRIMARY KEY,
+   pname VARCHAR(50),
+   premium_amt DECIMAL(10,2),
+   policy_type VARCHAR(20) CHECK (policy_type IN ('Yearly','Half-
+yearly','Monthly'))
+);
+CREATE TABLE Customer (
+   cno INT PRIMARY KEY,
+   cname VARCHAR(50),
+   city VARCHAR(50),
+   agent_name VARCHAR(50),
+   pno INT REFERENCES Policy(pno)
+);
+-- Insert sample data
+INSERT INTO Policy VALUES
+(1, 'Jeevan Anand', 20000, 'Yearly'),
+(2, 'Health Plus', 12000, 'Half-yearly'),
+(3, 'Life Secure', 1500, 'Monthly'),
+(4, 'Smart Future', 3000, 'Monthly'),
+(5, 'Retirement Plan', 25000, 'Yearly');
+INSERT INTO Customer VALUES
+(101, 'Amit Sharma', 'Pune', 'Ravi Desai', 1),
+(102, 'Neha Patil', 'Mumbai', 'Ravi Desai', 2),
+(103, 'Rahul Joshi', 'Pune', 'Kiran Mehta', 3),
+(104, 'Priya Kulkarni', 'Delhi', 'Sneha Shah', 1),
+(105, 'Ramesh Gupta', 'Pune', 'Sneha Shah', 4),
+(106, 'Meena Nair', 'Chennai', 'Ravi Desai', 5);
+B. Queries
+i) List the details of all customers who live in a given city
+(say Pune)
+SELECT * FROM Customer
+WHERE city = 'Pune';
+ii) Display the average premium amount
+SELECT AVG(premium_amt) AS average_premium
+FROM Policy;
+iii) Count the number of customers who have taken
+‘Jeevan Anand’ policy
+SELECT COUNT(*) AS no_of_customers
+FROM Customer c
+JOIN Policy p ON c.pno = p.pno
+WHERE p.pname = 'Jeevan Anand';
+iv) Increase the premium amount for ‘Monthly’ policies by
+10%
+UPDATE Policy
+SET premium_amt = premium_amt * 1.10
+WHERE policy_type = 'Monthly';
+}
+  
+ v) Display the policy_type wise count of policies
+SELECT policy_type, COUNT(*) AS policy_count
+FROM Policy
+GROUP BY policy_type;
+C. Queries
+Option 1: List the policy_type with highest average
+premium amount
+SELECT policy_type
+FROM Policy
+GROUP BY policy_type
+ORDER BY AVG(premium_amt) DESC
+LIMIT 1;
+OR
+Option 2: Create a view for customer with highest number
+of policies
+CREATE VIEW TopCustomer AS
+SELECT c.cname, COUNT(p.pno) AS total_policies
+FROM Customer c
+JOIN Policy p ON c.pno = p.pno
+GROUP BY c.cname
+ORDER BY total_policies DESC
+LIMIT 1;
+-- To see the result
+SELECT * FROM TopCustomer;
