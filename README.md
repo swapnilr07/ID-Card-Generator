@@ -42,13 +42,5 @@ The creator is **not responsible** for any misuse or illegal use of this tool.
 
 ---
 
-## 👤 Creator
 
-**Swapnil Rathod**  
-Follow on:
-- [Instagram](https://instagram.com)
-- [YouTube](https://youtube.com)
-- [GitHub](https://github.com)
-
----
 
